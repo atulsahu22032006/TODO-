@@ -1,0 +1,283 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f0f14, #1a1a2e, #0f0f14);
+  color: #fff;
+}
+
+/* Main App - Glass Effect */
+.app {
+  width: 430px;
+  margin-top: 40px;
+  padding: 25px;
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.app:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.8);
+}
+
+/* Header */
+header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  background: linear-gradient(135deg, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+header p {
+  margin-top: 5px;
+  color: #aaa;
+  font-size: 14px;
+}
+
+/* Input Section */
+.todo-input {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.todo-input input {
+  flex: 1;
+  padding: 12px 14px;
+  border: none;
+  outline: none;
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-size: 15px;
+
+  border: 1px solid transparent;
+  transition: 0.3s;
+}
+
+.todo-input input::placeholder {
+  color: #888;
+}
+
+.todo-input input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.6);
+}
+
+/* Add Button */
+#add-task {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: white;
+  font-size: 18px;
+
+  box-shadow: 0 8px 20px rgba(0, 114, 255, 0.3);
+  transition: 0.3s;
+}
+
+#add-task:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 12px 25px rgba(0, 114, 255, 0.5);
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.filter {
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 8px;
+
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  color: #aaa;
+
+  transition: 0.3s;
+}
+
+.filter:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.filter.active {
+  background: #4f46e5;
+  color: white;
+}
+
+/* Todo List */
+.todo-container {
+  margin-top: 20px;
+}
+
+#todos-list {
+  list-style: none;
+}
+
+/* Task Card */
+#todos-list li {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+
+  animation: fadeIn 0.3s ease;
+}
+
+#todos-list li:hover {
+  transform: scale(1.02);
+  border-color: #3b82f6;
+}
+
+/* Delete Button */
+.delete {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+
+  box-shadow: 0 6px 15px rgba(255, 65, 108, 0.3);
+  transition: 0.3s;
+}
+
+.delete:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(255, 65, 108, 0.5);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  margin-top: 30px;
+  color: #777;
+}
+
+.empty-state i {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+/* Footer */
+footer {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #aaa;
+}
+
+#clear-completed {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #aaa;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+#clear-completed:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 10px;
+    }
+
+    .app {
+        width: 100%;
+        margin-top: 20px;
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .todo-input {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    #add-task {
+        width: 100%;
+        height: 45px;
+    }
+
+    .filters {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .filter {
+        flex: 1;
+        text-align: center;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+    }
+}
